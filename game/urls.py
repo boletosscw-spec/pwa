@@ -5,17 +5,9 @@ urlpatterns = [
 
     path('', views.inicio, name='inicio'),
 
-    path(
-        'login/',
-        views.login_view,
-        name='login'
-    ),
+    path('mi-progreso/', views.mi_progreso, name='mi_progreso'),
 
-    path(
-        'registro/',
-         views.registro, 
-         name='registro'
-         ),
+
 
     path(
         'novedades/',

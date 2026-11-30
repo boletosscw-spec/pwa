@@ -29,7 +29,7 @@
   menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
   document.querySelectorAll('[data-dismiss-message]').forEach(button => button.addEventListener('click', event => event.currentTarget.closest('.site-messages').remove()));
   // If login or registration failed, reopen that same dialog so the error is visible in context.
-  const formError = document.querySelector('dialog .form-error');
+  const formError = document.querySelector('dialog .form-error:not([hidden])');
   if (formError) openDialog(formError.closest('dialog'));
   // Local reveal effects, applied only when IntersectionObserver is supported.
   if ('IntersectionObserver' in window) {

@@ -2,7 +2,6 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 from django.conf import settings
-from django.contrib.auth.models import User
 from django.test import TestCase
 
 
@@ -31,8 +30,8 @@ class GamePortalTests(TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=41')
-                self.assertContains(response, 'echo.js?v=40')
+                self.assertContains(response, 'echo.css?v=43')
+                self.assertContains(response, 'echo.js?v=41')
                 self.assertContains(response, 'id="mobile-menu"')
                 self.assertContains(response, 'id="loginModal"')
                 self.assertContains(response, 'manifest.webmanifest')
@@ -54,8 +53,8 @@ class GamePortalTests(TestCase):
         self.assertContains(response, 'El territorio<br>tiene guardianes.')
         self.assertContains(response, 'href="/personajes/#criaturas">Conoce a las criaturas</a>')
         self.assertNotContains(response, 'guide-nav')
-        self.assertContains(response, 'name="usuario"')
-        self.assertContains(response, 'name="password1"')
+        self.assertContains(response, 'id="loginForm"')
+        self.assertContains(response, 'id="registroForm"')
 
     def test_promotion_does_not_reveal_story_or_add_removed_lore(self):
         for path in ['/', '/personajes/', '/novedades/', '/como-jugar/']:
@@ -75,52 +74,39 @@ class GamePortalTests(TestCase):
             self.assertContains(response, text)
         self.assertNotContains(response, '<table')
 
-    def test_login_logout_and_private_pages_remain_available(self):
-        for path in ['/inicio2/', '/contacto/']:
-            self.assertRedirects(self.client.get(path), '/')
-        User.objects.create_user(username='explorador', password='test-echo-password')
-        self.assertRedirects(self.client.post('/login/', {
-            'usuario': 'explorador', 'password': 'test-echo-password'
-        }), '/inicio2/')
-        for path in ['/inicio2/', '/contacto/', '/personajes/', '/como-jugar/', '/novedades/']:
-            response = self.client.get(path)
-            self.assertEqual(response.status_code, 200)
-            self.check_resources(response)
+    def test_accounts_use_firebase_on_every_page(self):
+        for path in ['/', '/personajes/', '/novedades/', '/como-jugar/', '/contacto/', '/mi-progreso/']:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'cuenta.js?v=1')
+                self.assertContains(response, 'type="module"')
+                self.assertContains(response, 'data-logout')
+                self.assertContains(response, 'href="/mi-progreso/"')
+                self.assertNotContains(response, 'action="/login/"')
+                self.assertNotContains(response, 'action="/registro/"')
+                self.check_resources(response)
+        script = (Path(settings.BASE_DIR) / 'game/static/game/cuenta.js').read_text()
+        for text in ["projectId: 'primal-echo-auth'", 'signInWithEmailAndPassword',
+                     'createUserWithEmailAndPassword', "doc(db, 'jugadores', user.uid)",
+                     'jefesDerrotados', 'nivelActual']:
+            self.assertIn(text, script)
+
+    def test_progress_page_has_every_saved_field(self):
+        response = self.client.get('/mi-progreso/')
+        for text in ['id="progreso-jugador"', 'data-vista="sin-sesion"', 'data-vista="sin-partida"',
+                     'data-vista="partida"', 'data-jefe="Atlas"', 'data-jefe="Aeris"',
+                     'data-jefe="CentinelaRex"', 'data-campo="nivel"', 'data-campo="checkpoint"',
+                     'data-campo="frutas"', 'data-campo="nucleos"', 'data-campo="fragmentos"',
+                     'data-campo="chips"', 'data-campo="llave"', 'data-lista="mejoras"',
+                     'data-lista="piezas"', 'mi_progreso.css?v=1']:
+            self.assertContains(response, text)
+
+    def test_old_django_account_routes_are_gone(self):
+        self.assertRedirects(self.client.get('/inicio2/'), '/mi-progreso/')
         self.assertRedirects(self.client.get('/logout/'), '/')
-        self.assertRedirects(self.client.get('/inicio2/'), '/')
-
-    def test_registration_flow_still_works(self):
-        self.assertRedirects(self.client.post('/registro/', {
-            'username': 'kael', 'email': 'kael@example.test',
-            'password1': 'test-echo-password', 'password2': 'test-echo-password'
-        }), '/inicio2/')
-        self.assertTrue(User.objects.filter(username='kael').exists())
-        # After registering, the site must treat the visitor as signed in.
-        response = self.client.get('/inicio2/')
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'href="/logout/"')
-        self.assertNotContains(response, 'data-dialog="loginModal">Mi cuenta')
-
-    def test_registration_errors_reopen_the_dialog(self):
-        User.objects.create_user(username='kael', email='kael@example.test', password='test-echo-password')
-        response = self.client.post('/registro/', {
-            'username': 'kael', 'email': 'otro@example.test',
-            'password1': 'abc', 'password2': 'xyz'
-        }, HTTP_REFERER='http://testserver/personajes/', follow=True)
-        self.assertEqual(response.redirect_chain[-1][0], 'http://testserver/personajes/')
-        self.assertContains(response, 'class="form-error"', count=2)
-        self.assertContains(response, 'Ese nombre de usuario ya está en uso.')
-        self.assertContains(response, 'Las contraseñas no coinciden.')
-        self.assertFalse(User.objects.filter(email='otro@example.test').exists())
-        weak = self.client.post('/registro/', {
-            'username': 'kiro', 'email': 'kiro@example.test', 'password1': '12345', 'password2': '12345'
-        }, follow=True)
-        self.assertContains(weak, 'class="form-error"')
-        self.assertFalse(User.objects.filter(username='kiro').exists())
-
-    def test_wrong_login_shows_error_inside_dialog(self):
-        response = self.client.post('/login/', {'usuario': 'nadie', 'password': 'mal'}, follow=True)
-        self.assertContains(response, '<p class="form-error" role="alert">Usuario o contraseña incorrectos.</p>')
+        self.assertEqual(self.client.post('/login/', {'usuario': 'x', 'password': 'y'}).status_code, 404)
+        self.assertEqual(self.client.post('/registro/', {}).status_code, 404)
 
     def test_characters_show_the_four_guardians_and_orin(self):
         response = self.client.get('/personajes/')
@@ -148,7 +134,7 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v41')
+        self.assertContains(worker, 'primal-echo-v44')
         self.assertContains(worker, "request.method !== 'GET'")
 
     def test_entrance_sprite_assets_exist(self):

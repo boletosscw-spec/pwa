@@ -1,0 +1,62 @@
+{% extends 'game/base.html' %}{% load static %}
+{% block title %}Mi progreso · Primal Echo{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'game/mi_progreso.css' %}?v=1">{% endblock %}
+{% block body_class %}progress-route{% endblock %}
+{% block content %}
+<header class="page-hero"><img src="{% static 'game/art/companeros-pixel-web.webp' %}" alt="Kael y Kiro entre las ruinas" width="1672" height="941"><div><span class="eyebrow">TU CUENTA DE PRIMAL ECHO</span><h1>Mi progreso</h1><p>Lo que guardaste en el juego de PC, sincronizado con tu cuenta.</p></div></header>
+
+<section class="section-wrap progreso-jugador" id="progreso-jugador" aria-live="polite">
+  <div data-vista="cargando"><p>Buscando tu partida…</p></div>
+
+  <div data-vista="sin-sesion" hidden>
+    <span class="eyebrow">SIN SESIÓN</span><h2>Inicia sesión para ver tu partida.</h2>
+    <p>Usa la cuenta con la que juegas en PC. Tu nivel, tus jefes vencidos y tu inventario se guardan en la nube en cada farola.</p>
+    <div class="progreso-acciones"><button class="button" data-dialog="loginModal">Iniciar sesión</button><button class="button button-outline" data-dialog="registroModal">Crear cuenta</button></div>
+  </div>
+
+  <div data-vista="sin-partida" hidden>
+    <span class="eyebrow">CUENTA LISTA · <span data-campo="correo"></span></span><h2>Todavía no hay partida guardada.</h2>
+    <p>Abre el juego en PC, inicia sesión con esta cuenta y enciende tu primera farola. Tu progreso aparecerá aquí.</p>
+    <div class="progreso-acciones"><button class="button button-outline" data-logout>Cerrar sesión</button></div>
+  </div>
+
+  <div data-vista="error" hidden>
+    <span class="eyebrow">SIN CONEXIÓN</span><h2>No pudimos leer tu partida.</h2>
+    <p>Revisa tu conexión y recarga la página.</p>
+  </div>
+
+  <div data-vista="partida" hidden>
+    <div class="progreso-cabecera">
+      <div><span class="eyebrow">EXPLORADOR · <span data-campo="correo"></span></span><h2>Hola, <span data-user-name></span>.</h2><p>Última partida guardada: <span data-campo="actualizado"></span></p></div>
+      <button class="button button-outline" data-logout>Cerrar sesión</button>
+    </div>
+
+    <div class="progreso-resumen">
+      <article class="dato"><span class="eyebrow" data-campo="nivel-etiqueta"></span><strong data-campo="nivel"></strong><p>Punto de control: <span data-campo="checkpoint"></span></p></article>
+      <article class="dato"><span class="eyebrow">GUARDIANES</span><strong data-campo="jefes"></strong><p>Corazones máximos: <span data-campo="corazones"></span></p></article>
+      <article class="dato"><span class="eyebrow">LLAVE DE ACCESO</span><strong data-campo="llave"></strong><p>Abre la puerta de las instalaciones.</p></article>
+    </div>
+
+    <h3 class="progreso-titulo">Guardianes</h3>
+    <div class="progreso-jefes">
+      <article class="jefe" data-jefe="Atlas"><img src="{% static 'game/img/actual/atlas.webp' %}" alt="" loading="lazy" width="320" height="200"><h4>Atlas</h4><span class="estado-jefe">Pendiente</span></article>
+      <article class="jefe" data-jefe="Aeris"><img src="{% static 'game/img/actual/aeris.webp' %}" alt="" loading="lazy" width="320" height="200"><h4>Aeris</h4><span class="estado-jefe">Pendiente</span></article>
+      <article class="jefe" data-jefe="CentinelaRex"><img src="{% static 'game/img/actual/rex.webp' %}" alt="" loading="lazy" width="320" height="200"><h4>Centinela Rex</h4><span class="estado-jefe">Pendiente</span></article>
+    </div>
+
+    <h3 class="progreso-titulo">Brazalete</h3>
+    <div class="progreso-inventario">
+      <article class="objeto"><img src="{% static 'game/img/actual/fruta.webp' %}" alt="" width="48" height="48"><strong data-campo="frutas">0</strong><span>Frutas de la selva</span></article>
+      <article class="objeto"><img src="{% static 'game/img/actual/nucleo.webp' %}" alt="" width="48" height="48"><strong data-campo="nucleos">0</strong><span>Núcleos de centinela</span></article>
+      <article class="objeto"><img src="{% static 'game/img/actual/fragmento.webp' %}" alt="" width="48" height="48"><strong data-campo="fragmentos">0</strong><span>Fragmentos de eco</span></article>
+      <article class="objeto"><img src="{% static 'game/img/actual/chip.webp' %}" alt="" width="48" height="48"><strong data-campo="chips">0</strong><span>Chips de memoria</span></article>
+    </div>
+
+    <div class="progreso-listas">
+      <div><h3 class="progreso-titulo">Mejoras</h3><ul data-lista="mejoras"></ul></div>
+      <div><h3 class="progreso-titulo">Piezas del arco</h3><ul data-lista="piezas"></ul></div>
+    </div>
+  </div>
+  <noscript><p>Activa JavaScript para ver tu progreso.</p></noscript>
+</section>
+{% endblock %}

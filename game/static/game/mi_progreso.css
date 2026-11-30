@@ -1,0 +1,25 @@
+/* Página "Mi progreso": lee jugadores/{uid} de Firestore. */
+.progreso-jugador h2{margin:8px 0 16px}
+.progreso-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.progreso-cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px}
+.progreso-resumen{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.progreso-resumen .dato{padding:22px;border:1px solid var(--line);background:#04141d99}
+.progreso-resumen strong{display:block;margin:6px 0 4px;font:500 2rem/1.1 var(--serif);color:var(--paper)}
+.progreso-titulo{margin:48px 0 18px;font-size:1.8rem}
+.progreso-jefes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.jefe{position:relative;padding:16px;border:1px solid var(--line);background:#030e17;text-align:center}
+.jefe img{width:100%;height:150px;object-fit:contain;filter:grayscale(1) brightness(.55);transition:filter .3s}
+.jefe h4{margin-top:10px;font-size:1.5rem}
+.estado-jefe{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.jefe.is-vencido{border-color:#73e3df88}
+.jefe.is-vencido img{filter:none}
+.jefe.is-vencido .estado-jefe{color:var(--accent)}
+.progreso-inventario{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.objeto{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;border:1px solid var(--line);background:#04141d99;text-align:center}
+.objeto img{width:48px;height:48px;image-rendering:pixelated}
+.objeto strong{font:500 2rem/1 var(--serif);color:var(--paper)}
+.objeto span{font-size:11px;color:var(--muted)}
+.progreso-listas{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.progreso-listas ul{margin:0;padding:0;list-style:none}
+.progreso-listas li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--paper)}
+.progreso-listas li.vacio{color:var(--muted)}
