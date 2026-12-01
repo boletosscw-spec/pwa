@@ -1,16 +1,16 @@
 {% extends 'game/base.html' %}{% load static %}
 {% block title %}Mi progreso · Primal Echo{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'game/mi_progreso.css' %}?v=2">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'game/mi_progreso.css' %}?v=3">{% endblock %}
 {% block body_class %}progress-route{% endblock %}
 {% block content %}
-{% include 'game/editorial_hero.html' with label='Tu cuenta de Primal Echo' title='Mi progreso' summary='Consulta la partida del juego de PC sincronizada con tu cuenta.' artwork='game/art/claro-pixel-web.webp' alt='Un claro de la selva de Primal Echo' only %}
+{% include 'game/editorial_hero.html' with title='Mi progreso' only %}
 
 <section class="section-wrap progreso-jugador" id="progreso-jugador" aria-live="polite">
   <div data-vista="cargando"><p role="status">Buscando tu partida…</p></div>
 
   <div data-vista="sin-sesion" hidden>
     <h2>Inicia sesión para ver tu partida.</h2>
-    <p>Usa la cuenta con la que juegas en PC. Tu nivel, tus jefes vencidos y tu inventario se guardan en la nube en cada farola.</p>
+    <p>Usa tu cuenta del juego de PC para consultar la partida guardada.</p>
     <div class="progreso-acciones"><button class="button" data-dialog="loginModal">Iniciar sesión</button><button class="button button-outline" data-dialog="registroModal">Crear cuenta</button></div>
   </div>
 
@@ -23,6 +23,7 @@
   <div data-vista="error" hidden>
     <span class="eyebrow">SIN CONEXIÓN</span><h2>No pudimos leer tu partida.</h2>
     <p>Revisa tu conexión y recarga la página.</p>
+    <div class="progreso-acciones"><button class="button button-outline" data-logout data-auth="in" hidden>Cerrar sesión</button></div>
   </div>
 
   <div data-vista="partida" hidden>
@@ -34,22 +35,22 @@
     <div class="progreso-resumen">
       <article class="dato"><span class="eyebrow" data-campo="nivel-etiqueta"></span><strong data-campo="nivel"></strong><p>Punto de control: <span data-campo="checkpoint"></span></p></article>
       <article class="dato"><span class="eyebrow">GUARDIANES</span><strong data-campo="jefes"></strong><p>Corazones máximos: <span data-campo="corazones"></span></p></article>
-      <article class="dato"><span class="eyebrow">LLAVE DE ACCESO</span><strong data-campo="llave"></strong><p>Abre la puerta de las instalaciones.</p></article>
+      <article class="dato"><span class="eyebrow">LLAVE DE ACCESO</span><strong data-campo="llave"></strong></article>
     </div>
 
     <h3 class="progreso-titulo">Guardianes</h3>
     <div class="progreso-jefes">
-      <article class="jefe" data-jefe="Atlas"><img src="{% static 'game/img/actual/atlas.webp' %}" alt="" loading="lazy" width="320" height="200"><h4>Atlas</h4><span class="estado-jefe">Pendiente</span></article>
-      <article class="jefe" data-jefe="Aeris"><img src="{% static 'game/img/actual/aeris.webp' %}" alt="" loading="lazy" width="320" height="200"><h4>Aeris</h4><span class="estado-jefe">Pendiente</span></article>
-      <article class="jefe" data-jefe="CentinelaRex"><img src="{% static 'game/img/actual/centinela-rex.webp' %}" alt="" loading="lazy" width="464" height="244"><h4>Centinela Rex</h4><span class="estado-jefe">Pendiente</span></article>
+      <article class="jefe" data-jefe="Atlas"><h4>Atlas</h4><span class="estado-jefe">Pendiente</span></article>
+      <article class="jefe" data-jefe="Aeris"><h4>Aeris</h4><span class="estado-jefe">Pendiente</span></article>
+      <article class="jefe" data-jefe="CentinelaRex"><h4>Centinela Rex</h4><span class="estado-jefe">Pendiente</span></article>
     </div>
 
     <h3 class="progreso-titulo">Brazalete</h3>
     <div class="progreso-inventario">
-      <article class="objeto"><img src="{% static 'game/img/actual/fruta.webp' %}" alt="" width="48" height="48"><strong data-campo="frutas">0</strong><span>Frutas de la selva</span></article>
-      <article class="objeto"><img src="{% static 'game/img/actual/nucleo.webp' %}" alt="" width="48" height="48"><strong data-campo="nucleos">0</strong><span>Núcleos de centinela</span></article>
-      <article class="objeto"><img src="{% static 'game/img/actual/fragmento.webp' %}" alt="" width="48" height="48"><strong data-campo="fragmentos">0</strong><span>Fragmentos de eco</span></article>
-      <article class="objeto"><img src="{% static 'game/img/actual/chip.webp' %}" alt="" width="48" height="48"><strong data-campo="chips">0</strong><span>Chips de memoria</span></article>
+      <article class="objeto"><strong data-campo="frutas">0</strong><span>Frutas de la selva</span></article>
+      <article class="objeto"><strong data-campo="nucleos">0</strong><span>Núcleos de centinela</span></article>
+      <article class="objeto"><strong data-campo="fragmentos">0</strong><span>Fragmentos de eco</span></article>
+      <article class="objeto"><strong data-campo="chips">0</strong><span>Chips de memoria</span></article>
     </div>
 
     <div class="progreso-listas">

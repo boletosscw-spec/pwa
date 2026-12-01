@@ -30,33 +30,32 @@ class GamePortalTests(TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=47')
-                self.assertContains(response, 'echo.js?v=43')
+                self.assertContains(response, 'echo.css?v=48')
+                self.assertContains(response, 'echo.js?v=44')
                 self.assertContains(response, 'id="mobile-menu"')
                 self.assertContains(response, 'class="button nav-account" type="button" data-dialog="loginModal"')
                 self.assertNotContains(response, 'class="nav-download"')
                 if path != '/':
-                    self.assertContains(response, 'class="section-wrap editorial-hero"')
+                    self.assertContains(response, 'class="section-wrap editorial-hero')
                     self.assertContains(response, f'href="{path}" aria-current="page"', count=2)
                 self.assertContains(response, 'id="loginModal"')
                 self.assertContains(response, 'manifest.webmanifest')
                 self.assertNotContains(response, 'bootstrap')
                 self.check_resources(response)
 
-    def test_home_shows_art_skills_levels_and_real_download(self):
+    def test_home_shows_art_levels_and_real_download(self):
         response = self.client.get('/')
-        for text in ['fondo_noche.webp', 'orn_sup.webp', 'orn_inf.webp',
+        for text in ['fondo_noche.webp', 'orn_sup.webp',
                      '<h1 id="portada-titulo">Primal Echo</h1>', 'El mundo despertó',
-                     'companeros-pixel-web.webp', 'Comienza el viaje',
+                     'Conoce a los personajes', 'Comienza el viaje',
                      'Valle del Eco', 'Claro del Despertar', 'Instalaciones abandonadas',
-                     'Doble salto', 'Dash', 'Salto de pared', 'Pogo', 'Arco',
                      'Descargar proyecto', 'Código fuente para Unity 6',
                      'avances-enemigos-y-cinematicas.zip', 'class="kael-scene"', 'entrada.js?v=41']:
             self.assertContains(response, text)
         self.assertNotContains(response, 'rex-cinematic-wide.webp')
         self.assertNotContains(response, 'rex-cinematic-tall.webp')
-        self.assertContains(response, 'El territorio<br>tiene guardianes.')
-        self.assertContains(response, 'href="/personajes/#criaturas">Conoce a las criaturas</a>')
+        for duplicate in ('companeros-pixel-web.webp', 'id="habilidades"', 'id="guardianes"', 'id="brazalete"'):
+            self.assertNotContains(response, duplicate)
         self.assertNotContains(response, 'guide-nav')
         self.assertContains(response, 'id="loginForm"')
         self.assertContains(response, 'id="registroForm"')
@@ -78,6 +77,10 @@ class GamePortalTests(TestCase):
                      'Chips de memoria', 'id="supervivencia"']:
             self.assertContains(response, text)
         self.assertNotContains(response, '<table')
+        self.assertContains(response, 'data-input-choice="gamepad"', count=1)
+        self.assertContains(response, 'id="controles-brazalete"')
+        self.assertContains(response, 'id="habilidades"')
+        self.check_resources(response)
 
     def test_accounts_use_firebase_on_every_page(self):
         for path in ['/', '/personajes/', '/novedades/', '/como-jugar/', '/contacto/', '/mi-progreso/']:
@@ -104,7 +107,7 @@ class GamePortalTests(TestCase):
                      'data-jefe="CentinelaRex"', 'data-campo="nivel"', 'data-campo="checkpoint"',
                      'data-campo="frutas"', 'data-campo="nucleos"', 'data-campo="fragmentos"',
                      'data-campo="chips"', 'data-campo="llave"', 'data-lista="mejoras"',
-                     'data-lista="piezas"', 'mi_progreso.css?v=2']:
+                     'data-lista="piezas"', 'mi_progreso.css?v=3']:
             self.assertContains(response, text)
 
     def test_old_django_account_routes_are_gone(self):
@@ -125,7 +128,7 @@ class GamePortalTests(TestCase):
         for anchor in ['id="tutorial"', 'id="valle"', 'id="instalaciones"']:
             self.assertContains(guide, anchor)
 
-    def test_rex_has_one_profile_and_keeps_its_progress_portrait(self):
+    def test_rex_has_one_profile_and_a_progress_status(self):
         characters = self.client.get('/personajes/')
         self.assertContains(characters, '<h3>Centinela Rex</h3>', count=1)
         self.assertContains(characters, 'centinela-rex-rugido.webp', count=1)
@@ -136,7 +139,9 @@ class GamePortalTests(TestCase):
         self.assertNotContains(news, 'centinela-rex-rugido.webp')
         self.assertContains(news, 'href="/personajes/#criaturas">Ver guardianes')
         progress = self.client.get('/mi-progreso/')
-        self.assertContains(progress, 'centinela-rex.webp', count=1)
+        self.assertContains(progress, 'data-jefe="CentinelaRex"', count=1)
+        self.assertNotContains(progress, 'centinela-rex.webp')
+        self.assertContains(characters, 'companeros-pixel-web.webp', count=1)
         for response in (characters, news, progress):
             self.assertNotContains(response, 'rex-cinematic-')
             self.check_resources(response)
@@ -155,8 +160,8 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v48')
-        for asset in ('echo.css?v=47', 'echo.js?v=43'):
+        self.assertContains(worker, 'primal-echo-v49')
+        for asset in ('echo.css?v=48', 'echo.js?v=44'):
             self.assertContains(offline, asset)
             self.assertContains(worker, asset)
         self.assertContains(worker, "request.method !== 'GET'")

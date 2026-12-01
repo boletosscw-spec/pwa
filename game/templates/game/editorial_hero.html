@@ -1,9 +1,9 @@
 {% load static %}
-<header class="section-wrap editorial-hero">
+<header class="section-wrap editorial-hero{% if not artwork %} editorial-hero-compact{% endif %}">
   <div class="editorial-hero-copy">
-    <span class="eyebrow">{{ label }}</span>
+    {% if label %}<span class="eyebrow">{{ label }}</span>{% endif %}
     <h1>{{ title }}</h1>
-    <p>{{ summary }}</p>
+    {% if summary %}<p>{{ summary }}</p>{% endif %}
   </div>
-  <img class="editorial-hero-art" src="{% static artwork %}" alt="{{ alt }}" width="1440" height="810" fetchpriority="high">
+  {% if artwork %}<img class="editorial-hero-art" src="{% static artwork %}" alt="{{ alt }}" width="1440" height="810" fetchpriority="high">{% endif %}
 </header>

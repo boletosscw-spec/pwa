@@ -1,11 +1,30 @@
 {% extends 'game/base.html' %}{% load static %}{% block title %}Personajes · Primal Echo{% endblock %}{% block content %}
-{% include 'game/editorial_hero.html' with label='Habitantes de Primal Echo' title='Personajes' summary='Entre las ruinas hay encuentros que cambian el viaje. Otros pondrán a prueba cada paso.' artwork='game/art/companeros-pixel-web.webp' alt='Kael y Kiro frente a las ruinas' only %}
-<section class="section-wrap character-duo"><div class="character-portrait reveal"><img src="{% static 'game/img/actual/kael.webp' %}" alt="Kael, con cabello castaño, camisa naranja y brazalete cian" width="576" height="544"></div><div class="character-copy reveal"><span class="eyebrow">EL EXPLORADOR</span><h2>Kael</h2><p>Acostumbrado a buscar recursos entre los restos de la antigua civilización, Kael conoce los peligros del territorio. Pero el ataque a su comunidad lo lleva mucho más lejos de lo que esperaba.</p><p>Con una lanza, un arco y preguntas sin resolver, sigue las pistas hacia las antiguas instalaciones.</p><a class="editorial-link" href="/como-jugar/">Aprende a moverte con Kael ↗</a></div></section>
-<section class="section-wrap home-story"><img class="home-story-art reveal" src="{% static 'game/art/companeros-pixel-web.webp' %}" alt="Kiro y Kael comparten un momento en el camino" width="1672" height="941" loading="lazy"><div class="home-story-copy reveal"><span class="eyebrow">EL COMPAÑERO</span><h2>Kiro</h2><p>Pequeño, biomecánico y lleno de gestos. Kiro acompaña a Kael y se comunica con sonidos, movimientos y pequeñas señales luminosas.</p><p>Para conocerlo mejor, tendrás que recorrer el camino juntos.</p>{% include 'game/kiro_tip.html' with tip='Algunos encuentros merecen descubrirse jugando.' %}</div></section>
-<section class="section-wrap character-duo character-orin"><div class="character-portrait reveal"><img src="{% static 'game/img/actual/orin.webp' %}" alt="Orin, un anciano de barba gris con capa azul y herramientas en el cinturón" width="206" height="408" loading="lazy"></div><div class="character-copy reveal"><span class="eyebrow">EL VIEJO DEL VALLE</span><h2>Orin</h2><p>Conoce cada sendero del Valle del Eco y casi todo lo que la selva esconde. Lleva años reparando lo que otros dan por perdido.</p><p>Tiene algo que quiere que Kael vea.</p></div></section>
-<section class="section-wrap" id="criaturas"><div class="section-heading reveal"><div><span class="eyebrow">LOS GUARDIANES</span><h2>Cuatro guardianes. Cuatro formas de pelear.</h2></div><p>Cada uno tiene sus propias reglas. Observa sus señales antes de elegir tu siguiente movimiento.</p></div><div class="roster roster-guardians">
-<article class="creature-card reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/atlas.webp' %}" alt="Atlas, un tricerátops biomecánico cubierto de musgo con una gola cian" width="339" height="213" loading="lazy"></div><span class="eyebrow">EL TRICERÁTOPS BASTIÓN</span><h3>Atlas</h3><span class="boss-stage">Valle del Eco · La cueva</span><p>Su gola es un escudo: de frente no hay forma de herirlo. Rasca el suelo antes de embestir. Úsalo a tu favor.</p></article>
-<article class="creature-card reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/aeris.webp' %}" alt="Aeris, un pteranodón biomecánico con alas cian" width="439" height="270" loading="lazy"></div><span class="eyebrow">EL PTERANODÓN VIGÍA</span><h3>Aeris</h3><span class="boss-stage">Instalaciones · Arena alta</span><p>Pelea en vertical. Una luz roja marca su picada justo antes de lanzarse.</p></article>
+{% include 'game/editorial_hero.html' with label='Habitantes de Primal Echo' title='Personajes' summary='Los aliados y guardianes que encontrarás a lo largo del viaje.' artwork='game/art/companeros-pixel-web.webp' alt='Kael y Kiro frente a las ruinas' only %}
+<section class="section-wrap" aria-labelledby="aliados-titulo">
+  <div class="section-heading"><h2 id="aliados-titulo">Aliados</h2></div>
+  <div class="roster roster-allies">
+    <article class="creature-card reveal">
+      <div class="creature-visual"><img src="{% static 'game/img/actual/kael.webp' %}" alt="Kael con su brazalete cian" width="576" height="544" loading="lazy"></div>
+      <h3>Kael</h3>
+      <p>Explorador de la antigua civilización. Se abre paso entre las ruinas con una lanza y un arco.</p>
+    </article>
+    <article class="creature-card reveal">
+      <div class="creature-visual"><img src="{% static 'game/art/kiro-notas-small.webp' %}" alt="Kiro, el compañero biomecánico de Kael" width="380" height="380" loading="lazy"></div>
+      <h3>Kiro</h3>
+      <p>Compañero biomecánico de Kael. Se comunica con sonidos, gestos y señales luminosas.</p>
+    </article>
+    <article class="creature-card reveal">
+      <div class="creature-visual"><img src="{% static 'game/img/actual/orin.webp' %}" alt="Orin con capa azul y herramientas" width="206" height="408" loading="lazy"></div>
+      <h3>Orin</h3>
+      <p>Conoce los senderos del Valle del Eco y lleva años reparando lo que otros dan por perdido.</p>
+    </article>
+  </div>
+</section>
+<section class="section-wrap" id="criaturas" aria-labelledby="guardianes-titulo">
+  <div class="section-heading"><h2 id="guardianes-titulo">Guardianes</h2></div>
+  <div class="roster roster-guardians">
+<article class="creature-card reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/atlas.webp' %}" alt="Atlas, un tricerátops biomecánico cubierto de musgo con una gola cian" width="339" height="213" loading="lazy"></div><h3>Atlas</h3><span class="boss-stage">Valle del Eco · La cueva</span><p>Su gola es un escudo: de frente no hay forma de herirlo. Rasca el suelo antes de embestir. Úsalo a tu favor.</p></article>
+<article class="creature-card reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/aeris.webp' %}" alt="Aeris, un pteranodón biomecánico con alas cian" width="439" height="270" loading="lazy"></div><h3>Aeris</h3><span class="boss-stage">Instalaciones · Arena alta</span><p>Pelea en vertical. Una luz roja marca su picada justo antes de lanzarse.</p></article>
 <article class="creature-card reveal" id="rex-destacado">
   <div class="creature-visual"><img src="{% static 'game/img/actual/centinela-rex-rugido.webp' %}" alt="Centinela Rex rugiendo, con placas claras y luces cian" width="454" height="272" loading="lazy"></div>
   <h3>Centinela Rex</h3>
@@ -13,6 +32,6 @@
   <p>Gruñe antes de embestir y remata con la cola. A media vida, entra en furia y reduce sus pausas.</p>
   <a class="editorial-link" href="/como-jugar/#supervivencia">Guía de combate <span aria-hidden="true">↗</span></a>
 </article>
-<article class="creature-card creature-locked reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/nemesis.webp' %}" alt="Una silueta desconocida" width="96" height="96" loading="lazy"></div><span class="eyebrow">UN NOMBRE ENTRE LOS VESTIGIOS</span><h3>NÉMESIS</h3><span class="boss-stage">???</span><p>Nadie sabe qué es. Las respuestas forman parte del viaje.</p></article>
-</div>{% include 'game/kiro_tip.html' with tip='Cuando no puedas con un ataque, prueba mi destello.' %}</section>
+<article class="creature-card creature-locked reveal"><div class="creature-visual"><img src="{% static 'game/img/actual/nemesis.webp' %}" alt="Una silueta desconocida" width="96" height="96" loading="lazy"></div><h3>NÉMESIS</h3><p>Nadie sabe qué es. Las respuestas forman parte del viaje.</p></article>
+</div></section>
 {% endblock %}

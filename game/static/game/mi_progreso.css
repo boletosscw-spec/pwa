@@ -1,6 +1,5 @@
 /* Progress states and player data. */
 .progress-route .editorial-hero { padding-bottom: clamp(22px, 4vw, 48px); }
-.progress-route .editorial-hero-art { max-height: 290px; }
 .progreso-jugador { padding-top: 12px; }
 .progreso-jugador [data-vista]:not([data-vista="partida"]) {
   max-width: 780px;
@@ -20,15 +19,12 @@
 .progreso-titulo{margin:48px 0 18px;font-size:1.8rem}
 .progreso-jefes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .jefe{position:relative;padding:16px;border:1px solid #abcbd33b;border-radius:var(--radius);background:#0c1c28;text-align:center}
-.jefe img{width:100%;height:150px;object-fit:contain;filter:grayscale(1) brightness(.55);transition:filter 160ms var(--motion-out)}
 .jefe h4{margin-top:10px;font-size:1.5rem}
 .estado-jefe{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .jefe.is-vencido{border-color:#73e3df88}
-.jefe.is-vencido img{filter:none}
 .jefe.is-vencido .estado-jefe{color:var(--accent)}
 .progreso-inventario{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .objeto{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;border:1px solid #abcbd33b;border-radius:var(--radius);background:#0c1c28;text-align:center}
-.objeto img{width:48px;height:48px;image-rendering:pixelated}
 .objeto strong{font:500 2rem/1 var(--serif);color:var(--paper)}
 .objeto span{font-size:.8125rem;color:var(--muted)}
 .progreso-listas{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}

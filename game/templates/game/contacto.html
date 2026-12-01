@@ -1,1 +1,8 @@
-{% extends 'game/base.html' %}{% load static %}{% block title %}Contacto · Primal Echo{% endblock %}{% block content %}<header class="page-hero"><img src="{% static 'game/art/companeros-pixel-web.webp' %}" alt="Kael y Kiro entre las ruinas" width="1672" height="941"><div><span class="eyebrow">MONSTERBYTE STUDIOS</span><h1>Seguimos<br>construyendo este mundo.</h1><p>Comparte una duda, un error o una sugerencia sobre Primal Echo.</p></div></header><section class="section-wrap"><span class="eyebrow">CONTACTO</span><h2>Hablemos.</h2><p style="margin-top:24px">Escríbenos a <a class="editorial-link" href="mailto:primalechoutm@gmail.com">primalechoutm@gmail.com</a>.</p></section>{% endblock %}
+{% extends 'game/base.html' %}
+{% block title %}Contacto · Primal Echo{% endblock %}
+{% block content %}
+{% include 'game/editorial_hero.html' with label='MonsterByte Studios' title='Contacto' summary='Escríbenos para compartir una duda, un error o una sugerencia.' only %}
+<section class="section-wrap compact-body" aria-label="Correo de contacto">
+  <a class="button" href="mailto:primalechoutm@gmail.com">primalechoutm@gmail.com</a>
+</section>
+{% endblock %}

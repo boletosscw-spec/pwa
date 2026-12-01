@@ -52,13 +52,6 @@
     const animationObserver = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-playing', entry.isIntersecting)), {threshold: .15});
     document.querySelectorAll('.skill-card').forEach(card => animationObserver.observe(card));
   }
-  document.querySelectorAll('.spores').forEach(container => {
-    for (let i = 0; i < 18; i++) {
-      const mote = document.createElement('i');
-      mote.style.cssText = `left:${(i * 37 + 7) % 100}%;top:${(i * 23 + 18) % 90}%;--delay:${i * -.7}s;--duration:${7 + i % 5}s`;
-      container.append(mote);
-    }
-  });
   const hero = document.querySelector('.key-hero');
   const guideNav = document.querySelector('.guide-nav');
   const guideLinks = guideNav ? [...guideNav.querySelectorAll('a')] : [];
@@ -114,16 +107,26 @@
   setInput('keyboard');
   // Only show the native install action after the browser provides a real prompt.
   let installPrompt;
-  const installButtons = [...document.querySelectorAll('[data-install]')];
+  const installButton = document.querySelector('[data-install]');
+  const installHelp = document.querySelector('[data-install-help]');
+  function syncInstall() {
+    if (installButton) installButton.hidden = !installPrompt;
+    if (installHelp) installHelp.hidden = !!installPrompt;
+  }
   addEventListener('beforeinstallprompt', event => {
     event.preventDefault(); installPrompt = event;
-    installButtons.forEach(button => { button.hidden = false; });
+    syncInstall();
   });
-  installButtons.forEach(button => button.addEventListener('click', async () => {
+  installButton?.addEventListener('click', async () => {
     if (!installPrompt) return;
-    await installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null;
-    installButtons.forEach(item => { item.hidden = true; });
-  }));
-  addEventListener('appinstalled', () => installButtons.forEach(button => { button.hidden = true; }));
+    try {
+      await installPrompt.prompt();
+      await installPrompt.userChoice;
+    } finally {
+      installPrompt = null;
+      syncInstall();
+    }
+  });
+  addEventListener('appinstalled', () => { installPrompt = null; syncInstall(); });
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').catch(() => {}));
 })();

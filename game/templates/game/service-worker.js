@@ -1,6 +1,6 @@
-const CACHE_NAME = 'primal-echo-v48';
+const CACHE_NAME = 'primal-echo-v49';
 const OFFLINE_URL = '/offline/';
-const CORE = [OFFLINE_URL, '/static/game/echo.css?v=47', '/static/game/echo.js?v=43', '/static/game/art/icon-192.png', '/static/game/art/icon-512.png'];
+const CORE = [OFFLINE_URL, '/static/game/echo.css?v=48', '/static/game/echo.js?v=44', '/static/game/art/icon-192.png', '/static/game/art/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
