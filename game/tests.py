@@ -30,7 +30,7 @@ class GamePortalTests(TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=46')
+                self.assertContains(response, 'echo.css?v=47')
                 self.assertContains(response, 'echo.js?v=43')
                 self.assertContains(response, 'id="mobile-menu"')
                 self.assertContains(response, 'class="button nav-account" type="button" data-dialog="loginModal"')
@@ -125,16 +125,21 @@ class GamePortalTests(TestCase):
         for anchor in ['id="tutorial"', 'id="valle"', 'id="instalaciones"']:
             self.assertContains(guide, anchor)
 
-    def test_rex_uses_current_game_art(self):
-        for path in ['/personajes/', '/novedades/', '/mi-progreso/']:
-            with self.subTest(path=path):
-                response = self.client.get(path)
-                asset = 'centinela-rex-rugido.webp' if path == '/novedades/' else 'centinela-rex.webp'
-                self.assertContains(response, asset)
-                if path == '/personajes/':
-                    self.assertContains(response, 'centinela-rex-rugido.webp')
-                self.assertNotContains(response, 'rex-cinematic-')
-                self.check_resources(response)
+    def test_rex_has_one_profile_and_keeps_its_progress_portrait(self):
+        characters = self.client.get('/personajes/')
+        self.assertContains(characters, '<h3>Centinela Rex</h3>', count=1)
+        self.assertContains(characters, 'centinela-rex-rugido.webp', count=1)
+        self.assertContains(characters, 'href="/como-jugar/#supervivencia">Guía de combate')
+        self.assertContains(characters, '>NÉMESIS</h3>', count=1)
+        self.assertNotContains(characters, '>NÉMESIS</h2>')
+        news = self.client.get('/novedades/')
+        self.assertNotContains(news, 'centinela-rex-rugido.webp')
+        self.assertContains(news, 'href="/personajes/#criaturas">Ver guardianes')
+        progress = self.client.get('/mi-progreso/')
+        self.assertContains(progress, 'centinela-rex.webp', count=1)
+        for response in (characters, news, progress):
+            self.assertNotContains(response, 'rex-cinematic-')
+            self.check_resources(response)
 
     def test_manifest_and_offline_worker(self):
         root = Path(settings.BASE_DIR) / 'game/static'
@@ -150,8 +155,8 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v47')
-        for asset in ('echo.css?v=46', 'echo.js?v=43'):
+        self.assertContains(worker, 'primal-echo-v48')
+        for asset in ('echo.css?v=47', 'echo.js?v=43'):
             self.assertContains(offline, asset)
             self.assertContains(worker, asset)
         self.assertContains(worker, "request.method !== 'GET'")
