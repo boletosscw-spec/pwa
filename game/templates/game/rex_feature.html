@@ -1,0 +1,12 @@
+{% load static %}
+<section class="section-wrap rex-feature" aria-labelledby="rex-destacado">
+  <div class="rex-feature-art reveal">
+    <img src="{% static 'game/img/actual/centinela-rex-rugido.webp' %}" alt="Centinela Rex rugiendo, con placas claras y luces cian" width="454" height="272" loading="lazy">
+  </div>
+  <div class="home-story-copy reveal">
+    <span class="eyebrow">{{ label }}</span>
+    <h2 id="rex-destacado">{{ title }}</h2>
+    <p>{{ summary }}</p>
+    <a class="button button-outline" href="{{ href }}">{{ action }}</a>
+  </div>
+</section>

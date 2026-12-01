@@ -30,7 +30,7 @@ class GamePortalTests(TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=45')
+                self.assertContains(response, 'echo.css?v=46')
                 self.assertContains(response, 'echo.js?v=43')
                 self.assertContains(response, 'id="mobile-menu"')
                 self.assertContains(response, 'class="button nav-account" type="button" data-dialog="loginModal"')
@@ -125,6 +125,17 @@ class GamePortalTests(TestCase):
         for anchor in ['id="tutorial"', 'id="valle"', 'id="instalaciones"']:
             self.assertContains(guide, anchor)
 
+    def test_rex_uses_current_game_art(self):
+        for path in ['/personajes/', '/novedades/', '/mi-progreso/']:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                asset = 'centinela-rex-rugido.webp' if path == '/novedades/' else 'centinela-rex.webp'
+                self.assertContains(response, asset)
+                if path == '/personajes/':
+                    self.assertContains(response, 'centinela-rex-rugido.webp')
+                self.assertNotContains(response, 'rex-cinematic-')
+                self.check_resources(response)
+
     def test_manifest_and_offline_worker(self):
         root = Path(settings.BASE_DIR) / 'game/static'
         manifest = json.loads((root / 'game/manifest.webmanifest').read_text())
@@ -139,8 +150,8 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v46')
-        for asset in ('echo.css?v=45', 'echo.js?v=43'):
+        self.assertContains(worker, 'primal-echo-v47')
+        for asset in ('echo.css?v=46', 'echo.js?v=43'):
             self.assertContains(offline, asset)
             self.assertContains(worker, asset)
         self.assertContains(worker, "request.method !== 'GET'")
