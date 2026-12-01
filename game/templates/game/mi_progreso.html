@@ -1,15 +1,15 @@
 {% extends 'game/base.html' %}{% load static %}
 {% block title %}Mi progreso · Primal Echo{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'game/mi_progreso.css' %}?v=1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'game/mi_progreso.css' %}?v=2">{% endblock %}
 {% block body_class %}progress-route{% endblock %}
 {% block content %}
-<header class="page-hero"><img src="{% static 'game/art/companeros-pixel-web.webp' %}" alt="Kael y Kiro entre las ruinas" width="1672" height="941"><div><span class="eyebrow">TU CUENTA DE PRIMAL ECHO</span><h1>Mi progreso</h1><p>Lo que guardaste en el juego de PC, sincronizado con tu cuenta.</p></div></header>
+{% include 'game/editorial_hero.html' with label='Tu cuenta de Primal Echo' title='Mi progreso' summary='Consulta la partida del juego de PC sincronizada con tu cuenta.' artwork='game/art/claro-pixel-web.webp' alt='Un claro de la selva de Primal Echo' only %}
 
 <section class="section-wrap progreso-jugador" id="progreso-jugador" aria-live="polite">
-  <div data-vista="cargando"><p>Buscando tu partida…</p></div>
+  <div data-vista="cargando"><p role="status">Buscando tu partida…</p></div>
 
   <div data-vista="sin-sesion" hidden>
-    <span class="eyebrow">SIN SESIÓN</span><h2>Inicia sesión para ver tu partida.</h2>
+    <h2>Inicia sesión para ver tu partida.</h2>
     <p>Usa la cuenta con la que juegas en PC. Tu nivel, tus jefes vencidos y tu inventario se guardan en la nube en cada farola.</p>
     <div class="progreso-acciones"><button class="button" data-dialog="loginModal">Iniciar sesión</button><button class="button button-outline" data-dialog="registroModal">Crear cuenta</button></div>
   </div>

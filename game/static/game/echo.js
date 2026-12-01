@@ -13,7 +13,8 @@
   }
   function openDialog(dialog, trigger) {
     if (!dialog) return;
-    returnFocus = trigger || document.activeElement;
+    const opener = trigger || document.activeElement;
+    if (!returnFocus || !opener?.closest('dialog[open]')) returnFocus = opener;
     document.querySelectorAll('dialog[open]').forEach(item => item.close());
     dialog.showModal(); syncDialogs();
   }
@@ -23,7 +24,13 @@
   document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => openDialog(document.getElementById(button.dataset.dialog), button)));
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeDialog(button.closest('dialog'))));
   document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.addEventListener('close', () => { syncDialogs(); if (!document.querySelector('dialog[open]')) returnFocus?.focus(); });
+    dialog.addEventListener('close', () => {
+      syncDialogs();
+      if (document.querySelector('dialog[open]')) return;
+      const target = returnFocus?.getClientRects().length ? returnFocus : header?.querySelector('.nav-account:not([hidden])');
+      returnFocus = null;
+      target?.focus();
+    });
     dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(dialog); } });
   });
   menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeDialog(menu)));
@@ -53,7 +60,8 @@
     }
   });
   const hero = document.querySelector('.key-hero');
-  const guideLinks = [...document.querySelectorAll('.guide-nav a')];
+  const guideNav = document.querySelector('.guide-nav');
+  const guideLinks = guideNav ? [...guideNav.querySelectorAll('a')] : [];
   const guideSections = guideLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
   let queued = false;
   function update() {
@@ -68,7 +76,10 @@
       }
     }
     let active = guideSections[0];
-    guideSections.forEach(section => { if (section.getBoundingClientRect().top <= 195) active = section; });
+    if (guideNav) {
+      const offset = (header?.offsetHeight || 0) + guideNav.offsetHeight + 32;
+      guideSections.forEach(section => { if (section.getBoundingClientRect().top <= offset) active = section; });
+    }
     guideLinks.forEach(link => {
       const selected = active?.id === link.hash.slice(1);
       link.classList.toggle('is-active', selected);

@@ -1,0 +1,9 @@
+{% load static %}
+<header class="section-wrap editorial-hero">
+  <div class="editorial-hero-copy">
+    <span class="eyebrow">{{ label }}</span>
+    <h1>{{ title }}</h1>
+    <p>{{ summary }}</p>
+  </div>
+  <img class="editorial-hero-art" src="{% static artwork %}" alt="{{ alt }}" width="1440" height="810" fetchpriority="high">
+</header>

@@ -1,0 +1,7 @@
+{% with current=request.resolver_match.url_name %}
+<a href="{% url 'inicio' %}"{% if current == 'inicio' %} aria-current="page"{% endif %}>El mundo</a>
+<a href="{% url 'personajes' %}"{% if current == 'personajes' %} aria-current="page"{% endif %}>Personajes</a>
+<a href="{% url 'novedades' %}"{% if current == 'novedades' %} aria-current="page"{% endif %}>Novedades</a>
+<a href="{% url 'como_jugar' %}"{% if current == 'como_jugar' %} aria-current="page"{% endif %}>Cómo jugar</a>
+<a href="{% url 'mi_progreso' %}"{% if current == 'mi_progreso' %} aria-current="page"{% endif %}>Mi progreso</a>
+{% endwith %}

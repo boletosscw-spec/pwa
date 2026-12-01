@@ -1,7 +1,24 @@
-{% load static %}
 <header class="site-header" id="site-header">
-<a class="brand" href="/" aria-label="Primal Echo · Inicio">{% include 'game/wordmark.html' with mark_class='wordmark-nav' %}</a>
-<nav class="desktop-nav" aria-label="Navegación principal"><a href="/" {% if request.path == '/' or request.path == '/inicio2/' %}aria-current="page"{% endif %}>El mundo</a><a href="/personajes/" {% if request.path == '/personajes/' %}aria-current="page"{% endif %}>Personajes</a><a href="/novedades/" {% if request.path == '/novedades/' %}aria-current="page"{% endif %}>Novedades</a><a href="/como-jugar/" {% if request.path == '/como-jugar/' %}aria-current="page"{% endif %}>Cómo jugar</a><a href="/mi-progreso/" {% if request.path == '/mi-progreso/' %}aria-current="page"{% endif %}>Mi progreso</a></nav>
-<div class="header-actions"><a href="/#descargar" class="nav-download">Descargar</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú"><span></span><span></span><small>Menú</small></button></div>
+  <a class="brand" href="{% url 'inicio' %}" aria-label="Primal Echo · Inicio">{% include 'game/wordmark.html' with mark_class='wordmark-nav' %}</a>
+  <nav class="desktop-nav" aria-label="Navegación principal">{% include 'game/nav_links.html' %}</nav>
+  <div class="header-actions">
+    <button class="button nav-account" type="button" data-dialog="loginModal" data-auth="out">Iniciar sesión</button>
+    <a class="button button-outline nav-account" href="{% url 'mi_progreso' %}" data-auth="in" hidden>Mi progreso</a>
+    <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
 </header>
-<dialog id="mobile-menu" class="mobile-menu" aria-label="Menú de Primal Echo"><div class="menu-top"><span class="eyebrow">PRIMAL ECHO</span><button class="menu-close" aria-label="Cerrar menú">Cerrar <span>×</span></button></div><nav aria-label="Navegación móvil"><a href="/">El mundo</a><a href="/personajes/">Personajes</a><a href="/novedades/">Novedades</a><a href="/como-jugar/">Cómo jugar</a><a href="/mi-progreso/">Mi progreso</a></nav><div class="menu-companion"><span class="kiro-sprite" role="img" aria-label="Kiro"></span><p>Un compañero para el camino.</p></div><div class="menu-account"><a href="/contacto/">Contacto</a><button data-logout data-auth="in" hidden>Cerrar sesión</button><button data-dialog="loginModal" data-auth="out">Iniciar sesión</button><button data-dialog="registroModal" data-auth="out">Crear cuenta</button></div></dialog>
+<dialog id="mobile-menu" class="mobile-menu" aria-label="Menú de Primal Echo">
+  <div class="menu-top">
+    {% include 'game/wordmark.html' with mark_class='wordmark-nav' %}
+    <button class="menu-close" type="button" aria-label="Cerrar menú" autofocus>×</button>
+  </div>
+  <nav aria-label="Navegación móvil">{% include 'game/nav_links.html' %}</nav>
+  <div class="menu-account">
+    <button class="button" type="button" data-dialog="loginModal" data-auth="out">Iniciar sesión</button>
+    <button class="button button-outline" type="button" data-dialog="registroModal" data-auth="out">Crear cuenta</button>
+    <button class="button button-outline" type="button" data-logout data-auth="in" hidden>Cerrar sesión</button>
+  </div>
+  <a class="menu-contact" href="{% url 'contacto' %}">Contacto</a>
+</dialog>

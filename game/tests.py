@@ -26,13 +26,18 @@ class GamePortalTests(TestCase):
             self.assertTrue((Path(settings.BASE_DIR) / 'game/static' / resource).is_file(), resource)
 
     def test_public_pages_share_the_design_and_have_valid_assets(self):
-        for path in ['/', '/personajes/', '/novedades/', '/como-jugar/']:
+        for path in ['/', '/personajes/', '/novedades/', '/como-jugar/', '/mi-progreso/']:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=44')
-                self.assertContains(response, 'echo.js?v=42')
+                self.assertContains(response, 'echo.css?v=45')
+                self.assertContains(response, 'echo.js?v=43')
                 self.assertContains(response, 'id="mobile-menu"')
+                self.assertContains(response, 'class="button nav-account" type="button" data-dialog="loginModal"')
+                self.assertNotContains(response, 'class="nav-download"')
+                if path != '/':
+                    self.assertContains(response, 'class="section-wrap editorial-hero"')
+                    self.assertContains(response, f'href="{path}" aria-current="page"', count=2)
                 self.assertContains(response, 'id="loginModal"')
                 self.assertContains(response, 'manifest.webmanifest')
                 self.assertNotContains(response, 'bootstrap')
@@ -99,7 +104,7 @@ class GamePortalTests(TestCase):
                      'data-jefe="CentinelaRex"', 'data-campo="nivel"', 'data-campo="checkpoint"',
                      'data-campo="frutas"', 'data-campo="nucleos"', 'data-campo="fragmentos"',
                      'data-campo="chips"', 'data-campo="llave"', 'data-lista="mejoras"',
-                     'data-lista="piezas"', 'mi_progreso.css?v=1']:
+                     'data-lista="piezas"', 'mi_progreso.css?v=2']:
             self.assertContains(response, text)
 
     def test_old_django_account_routes_are_gone(self):
@@ -134,8 +139,8 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v45')
-        for asset in ('echo.css?v=44', 'echo.js?v=42'):
+        self.assertContains(worker, 'primal-echo-v46')
+        for asset in ('echo.css?v=45', 'echo.js?v=43'):
             self.assertContains(offline, asset)
             self.assertContains(worker, asset)
         self.assertContains(worker, "request.method !== 'GET'")
