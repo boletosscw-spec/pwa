@@ -39,7 +39,7 @@
     }), {threshold: .08});
     document.querySelectorAll('.reveal').forEach((element) => {
       const siblings = [...element.parentElement.children].filter(child => child.classList.contains('reveal'));
-      element.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(element), 3) * 75}ms`);
+      element.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(element), 3) * 45}ms`);
       revealObserver.observe(element);
     });
     const animationObserver = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-playing', entry.isIntersecting)), {threshold: .15});

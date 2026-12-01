@@ -30,8 +30,8 @@ class GamePortalTests(TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, 'echo.css?v=43')
-                self.assertContains(response, 'echo.js?v=41')
+                self.assertContains(response, 'echo.css?v=44')
+                self.assertContains(response, 'echo.js?v=42')
                 self.assertContains(response, 'id="mobile-menu"')
                 self.assertContains(response, 'id="loginModal"')
                 self.assertContains(response, 'manifest.webmanifest')
@@ -46,7 +46,7 @@ class GamePortalTests(TestCase):
                      'Valle del Eco', 'Claro del Despertar', 'Instalaciones abandonadas',
                      'Doble salto', 'Dash', 'Salto de pared', 'Pogo', 'Arco',
                      'Descargar proyecto', 'Código fuente para Unity 6',
-                     'avances-enemigos-y-cinematicas.zip', 'class="kael-scene"', 'entrada.js?v=40']:
+                     'avances-enemigos-y-cinematicas.zip', 'class="kael-scene"', 'entrada.js?v=41']:
             self.assertContains(response, text)
         self.assertNotContains(response, 'rex-cinematic-wide.webp')
         self.assertNotContains(response, 'rex-cinematic-tall.webp')
@@ -134,7 +134,10 @@ class GamePortalTests(TestCase):
         worker = self.client.get('/service-worker.js')
         self.assertEqual(worker['Content-Type'], 'application/javascript')
         self.assertEqual(worker['Service-Worker-Allowed'], '/')
-        self.assertContains(worker, 'primal-echo-v44')
+        self.assertContains(worker, 'primal-echo-v45')
+        for asset in ('echo.css?v=44', 'echo.js?v=42'):
+            self.assertContains(offline, asset)
+            self.assertContains(worker, asset)
         self.assertContains(worker, "request.method !== 'GET'")
 
     def test_entrance_sprite_assets_exist(self):

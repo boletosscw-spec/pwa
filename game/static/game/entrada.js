@@ -4,21 +4,6 @@
     const script = document.currentScript;
     const overlay = document.getElementById('kael-entrance');
     if (!overlay || !script) return;
-    const hero = overlay.closest('.world-home-hero');
-    const actions = hero?.querySelector('.hero-actions');
-    const arrived = performance.now();
-    let failSafe;
-    function showActions() {
-        clearTimeout(failSafe);
-        if (hero) hero.dataset.introStage = 'ready';
-        if (actions) { actions.inert = false; actions.removeAttribute('aria-hidden'); }
-    }
-    function beginIntro() {
-        if (!hero || reducedMotion.matches) return;
-        hero.classList.add('intro-running'); hero.dataset.introStage = 'logo';
-        if (actions) { actions.inert = true; actions.setAttribute('aria-hidden', 'true'); }
-        failSafe = window.setTimeout(showActions, 18000);
-    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const canvas = overlay.querySelector('canvas');
     const context = canvas.getContext('2d');
@@ -244,7 +229,7 @@
         started ??= now - lastTime;
         lastTime = Math.max(0, now - started);
         render(lastTime);
-        if (lastTime >= duration) { running = false; overlay.dataset.phase = 'idle'; showActions(); }
+        if (lastTime >= duration) running = false;
         else frameId = requestAnimationFrame(tick);
     }
     async function play() {
@@ -253,16 +238,16 @@
         try {
             scene = await prepare(); resize();
             render(duration + 10); overlay.dataset.phase = 'waiting';
-            if (!reducedMotion.matches) await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 1400 - (performance.now() - arrived))));
             if (!reducedMotion.matches) await waitUntilVisible();
-            if (reducedMotion.matches) { render(2500); overlay.dataset.phase = 'still'; showActions(); return; }
-            clearTimeout(failSafe);
-            if (hero?.dataset.introStage === 'logo') hero.dataset.introStage = 'kael';
+            if (reducedMotion.matches) {
+                render(2500);
+                overlay.dataset.phase = 'still';
+                return;
+            }
             lastTime = 0;
             running = true; started = undefined; render(0);
             frameId = requestAnimationFrame(tick);
         } catch (error) {
-            showActions();
             console.warn('La escena de Kael no está disponible.', error);
         } finally {
             opening = false;
@@ -272,8 +257,6 @@
     reducedMotion.addEventListener('change', () => {
         cancelAnimationFrame(frameId); running = false;
         if (scene) { render(2500); overlay.dataset.phase = 'still'; }
-        showActions();
     });
-    beginIntro();
     play();
 })();
