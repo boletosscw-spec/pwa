@@ -45,7 +45,7 @@ El hero usa las cinco capas de BosqueCaricatura/Imagenes/BosqueDos/Capas, verifi
 
 La portada adopta la misma serif del resto del atlas, lenguaje dirigido al jugador, luciérnagas, parallax por capas, apariciones al desplazarse y chips sticky con sección activa. Reduced-motion desactiva estos movimientos y deja una pose estática. Kiro aparece como guía editorial de la web: su sprite se muestra desde el último cuadro de la secuencia de reparación actual, sin afirmar una nueva función de acompañante dentro del juego.
 
-No existe un ejecutable en la copia revisada. El botón Descargar proyecto enlaza al ZIP de la rama avances-enemigos-y-cinematicas de GitHub (HTTP 200 comprobado), con aviso de que requiere Unity 6. No se anuncia una versión jugable para el navegador.
+El botón **Descargar juego** abre la [carpeta de Google Drive](https://drive.google.com/drive/folders/1jy1PEtPReVMPjhLT0go1Bofo2ftWJBiB?usp=sharing) con `Primal Echo.zip`, la compilación para Windows de 64 bits. El [repositorio del videojuego](https://github.com/boletosscw-spec/Primal-Echo) reúne el código fuente para Unity.
 
 ## Marca y secuencia de bienvenida
 

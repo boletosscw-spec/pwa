@@ -49,9 +49,15 @@ class GamePortalTests(TestCase):
                      '<h1 id="portada-titulo">Primal Echo</h1>', 'El mundo despertó',
                      'Conoce a los personajes', 'Comienza el viaje',
                      'Valle del Eco', 'Claro del Despertar', 'Instalaciones abandonadas',
-                     'Descargar proyecto', 'Código fuente para Unity 6',
-                     'avances-enemigos-y-cinematicas.zip', 'class="kael-scene"', 'entrada.js?v=41']:
+                     'Descargar juego', 'Windows de 64 bits · Archivo ZIP',
+                     'class="kael-scene"', 'entrada.js?v=41']:
             self.assertContains(response, text)
+        self.assertContains(
+            response,
+            'href="https://drive.google.com/drive/folders/1jy1PEtPReVMPjhLT0go1Bofo2ftWJBiB?usp=sharing"',
+            count=1,
+        )
+        self.assertNotContains(response, 'avances-enemigos-y-cinematicas.zip')
         self.assertNotContains(response, 'rex-cinematic-wide.webp')
         self.assertNotContains(response, 'rex-cinematic-tall.webp')
         for duplicate in ('companeros-pixel-web.webp', 'id="habilidades"', 'id="guardianes"', 'id="brazalete"'):
